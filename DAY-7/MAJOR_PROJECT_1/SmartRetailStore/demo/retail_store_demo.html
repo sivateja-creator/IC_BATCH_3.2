@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Smart Retail Store - Demo</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1d2330;--mu:#667085;--bd:#e2e5ea;--ac:#2563eb;--on:#fff;--bad:#c2410c;--ok:#15803d}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1319;--card:#171c25;--tx:#e8ebf0;--mu:#98a2b3;--bd:#283040;--ac:#6c9bff;--on:#0f1319;--bad:#fb923c;--ok:#4ade80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header,main{max-width:1000px;margin:0 auto;padding:0 16px}header{padding-top:20px}h1{margin:0;font-size:22px}header p{margin:2px 0 14px;color:var(--mu);font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;max-width:1000px;margin:0 auto;padding:0 16px 12px}
+nav button,.bar button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:8px;cursor:pointer}
+nav button.on,.bar button.pri{background:var(--ac);color:var(--on);border-color:var(--ac)}
+section{display:none}section.on{display:block}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
+input,select{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}input[type=number]{width:80px}
+.w{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:10px}
+table{border-collapse:collapse;width:100%}th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu)}tr:last-child td{border-bottom:0}
+.low{color:var(--bad);font-weight:600}.r{text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px}.card b{display:block;font-size:20px}.card span,.card h3{color:var(--mu);font-size:13px;margin:0 0 6px;font-weight:500}
+#kmsg{margin-top:12px}.msg{padding:12px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card)}.msg.bad{color:var(--bad)}.msg.ok pre{margin:6px 0 0;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+footer{max-width:1000px;margin:24px auto;padding:0 16px;color:var(--mu);font-size:12px}
+details summary{cursor:pointer;color:var(--ac)}
+</style></head><body>
+<header><h1>Smart Retail Store</h1><p>Browser demo of the Java + MySQL project. Sample data only; nothing is saved when you close the page.</p></header>
+<nav id="nav"></nav>
+<main>
+<section id="t-products"><div class="bar"><input id="pq" placeholder="Search product name"><select id="pc"></select><select id="ps"><option value="id">Sort: ID</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="sk">Stock: low to high</option></select></div><div id="pt"></div></section>
+<section id="t-customers"><div class="bar"><select id="cc"></select></div><div id="ct"></div></section>
+<section id="t-cart">
+<div class="bar"><select id="kc"></select><select id="kp"></select><input id="kq" type="number" min="1" value="1"><button id="ka">Add to cart</button></div>
+<div id="kt"></div>
+<div class="bar" style="margin-top:12px"><select id="km"><option>Cash</option><option>UPI</option><option>Card</option></select><button id="kb" class="pri">Checkout</button></div>
+<div id="kmsg"></div></section>
+<section id="t-sales"><div class="grid" id="ss"></div><div id="st"></div></section>
+<section id="t-reports"><div class="grid" id="rp"></div></section>
+</main>
+<footer>The real project is the Java console app with MySQL. This page only shows how the same data and billing rules look in a browser.</footer>
+<script>
+const P=[[1,"Samsung 43in LED TV","Electronics",32999.0,9],[2,"Boat Bluetooth Speaker","Electronics",2499.0,22],[3,"Realme Smartphone 128GB","Electronics",15999.0,7],[4,"Wireless Earbuds","Electronics",1799.0,17],[5,"Basmati Rice 5kg","Groceries",649.0,49],[6,"Sunflower Oil 1L","Groceries",145.0,64],[7,"Toor Dal 1kg","Groceries",165.0,35],[8,"Tea Powder 500g","Groceries",240.0,37],[9,"Sugar 1kg","Groceries",48.0,76],[10,"Steel Water Bottle","Household",399.0,28],[11,"Non-stick Frying Pan","Household",749.0,2],[12,"LED Bulb Pack of 4","Household",349.0,23],[13,"Dishwash Liquid 500ml","Household",129.0,71],[14,"Cotton T-Shirt","Clothing",499.0,30],[15,"Denim Jeans","Clothing",1299.0,11],[16,"Formal Shirt","Clothing",899.0,16],[17,"Running Shoes","Clothing",2199.0,3],[18,"Notebook Pack of 6","Stationery",299.0,25],[19,"Ball Pen Box","Stationery",150.0,44],[20,"Herbal Shampoo 200ml","Personal Care",189.0,20]],C=[[1,"Ravi Kumar","9876501001","ravi.kumar@example.com","Nellore"],[2,"Anitha Reddy","9876501002","anitha.reddy@example.com","Tirupati"],[3,"Suresh Babu","9876501003","suresh.babu@example.com","Nellore"],[4,"Lakshmi Devi","9876501004","lakshmi.devi@example.com","Chennai"],[5,"Prasad Rao","9876501005","prasad.rao@example.com","Vijayawada"],[6,"Divya Sharma","9876501006","divya.sharma@example.com","Hyderabad"],[7,"Mohammed Irfan","9876501007","irfan.m@example.com","Bengaluru"],[8,"Kavitha Nair","9876501008","kavitha.nair@example.com","Chennai"],[9,"Venkatesh Naidu","9876501009","venkatesh.n@example.com","Nellore"],[10,"Sneha Patel","9876501010","sneha.patel@example.com","Hyderabad"]],S=[[1,10,"2026-10-02",750.0,"Cash",[[19,5,150.0]]],[2,7,"2026-10-03",240.0,"UPI",[[8,1,240.0]]],[3,9,"2026-10-03",3293.0,"Card",[[10,2,399.0],[14,5,499.0]]],[4,2,"2026-10-03",5818.0,"Cash",[[18,5,299.0],[6,5,145.0],[4,2,1799.0]]],[5,6,"2026-10-04",299.0,"UPI",[[18,1,299.0]]],[6,10,"2026-10-04",378.0,"Card",[[20,2,189.0]]],[7,8,"2026-10-05",5843.0,"Cash",[[11,3,749.0],[15,2,1299.0],[19,2,150.0],[12,2,349.0]]],[8,2,"2026-10-05",15238.0,"UPI",[[17,4,2199.0],[16,3,899.0],[11,5,749.0]]],[9,2,"2026-10-06",8796.0,"Card",[[17,4,2199.0]]],[10,3,"2026-10-07",4043.0,"Cash",[[5,1,649.0],[16,1,899.0],[14,5,499.0]]],[11,10,"2026-10-09",6040.0,"UPI",[[11,5,749.0],[12,4,349.0],[16,1,899.0]]],[12,2,"2026-10-13",42192.0,"Card",[[16,3,899.0],[3,2,15999.0],[2,3,2499.0]]],[13,7,"2026-10-14",39843.0,"Cash",[[1,1,32999.0],[15,5,1299.0],[12,1,349.0]]],[14,8,"2026-10-15",495.0,"UPI",[[7,3,165.0]]],[15,3,"2026-10-20",705.0,"Card",[[13,4,129.0],[20,1,189.0]]],[16,3,"2026-10-23",4751.0,"Cash",[[13,4,129.0],[18,5,299.0],[9,3,48.0],[5,4,649.0]]],[17,6,"2026-10-25",17922.0,"UPI",[[8,2,240.0],[5,2,649.0],[3,1,15999.0],[6,1,145.0]]],[18,8,"2026-10-26",846.0,"Card",[[9,1,48.0],[10,2,399.0]]],[19,7,"2026-10-27",4873.0,"Cash",[[20,2,189.0],[19,5,150.0],[11,5,749.0]]],[20,1,"2026-10-27",2681.0,"UPI",[[18,4,299.0],[13,1,129.0],[19,4,150.0],[20,4,189.0]]],[21,1,"2026-11-01",32328.0,"Card",[[3,2,15999.0],[7,2,165.0]]],[22,2,"2026-11-03",16282.0,"Cash",[[20,1,189.0],[2,5,2499.0],[4,2,1799.0]]],[23,9,"2026-11-04",1745.0,"UPI",[[12,5,349.0]]],[24,1,"2026-11-05",825.0,"Card",[[7,5,165.0]]],[25,7,"2026-11-06",1287.0,"Cash",[[9,5,48.0],[12,3,349.0]]],[26,8,"2026-11-09",7196.0,"UPI",[[4,4,1799.0]]],[27,8,"2026-11-09",36690.0,"Card",[[16,1,899.0],[10,3,399.0],[3,2,15999.0],[5,4,649.0]]],[28,3,"2026-11-10",825.0,"Cash",[[7,5,165.0]]],[29,6,"2026-11-21",67493.0,"UPI",[[18,5,299.0],[1,2,32999.0]]],[30,2,"2026-11-21",8020.0,"Card",[[17,3,2199.0],[12,2,349.0],[6,5,145.0]]]];
+const prods=P.map(([id,name,cat,price,stock])=>({id,name,cat,price,stock}));
+const custs=C.map(([id,name,phone,email,city])=>({id,name,phone,city}));
+const sales=S.map(([id,cid,date,total,mode,it])=>({id,cid,date,total,mode,items:it.map(([pid,q,p])=>({pid,q,p}))}));
+let cart=[],cust=null;
+const $=s=>document.querySelector(s),rs=n=>'Rs. '+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const tr=a=>'<tr>'+a.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+const tbl=(h,r)=>'<div class="w"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.join('')+'</tbody></table></div>';
+const pn=id=>prods.find(p=>p.id==id).name,cn=id=>custs.find(c=>c.id==id).name;
+const opts=(a,first)=>(first?'<option value="">'+first+'</option>':'')+a.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');
+function say(h,bad){$('#kmsg').innerHTML='<div class="msg '+(bad?'bad':'ok')+'">'+h+'</div>'}
+
+const tabs=[['products','Products'],['customers','Customers'],['cart','Cart & Billing'],['sales','Sales'],['reports','Reports']];
+$('#nav').innerHTML=tabs.map(t=>'<button data-t="'+t[0]+'">'+t[1]+'</button>').join('');
+function show(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='t-'+t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
+$('#nav').onclick=e=>{if(e.target.dataset.t)show(e.target.dataset.t)};
+
+function rProducts(){
+ const q=$('#pq').value.toLowerCase(),c=$('#pc').value,s=$('#ps').value;
+ let a=prods.filter(p=>p.name.toLowerCase().includes(q)&&(!c||p.cat==c));
+ a.sort({id:(x,y)=>x.id-y.id,pa:(x,y)=>x.price-y.price,pd:(x,y)=>y.price-x.price,sk:(x,y)=>x.stock-y.stock}[s]);
+ $('#pt').innerHTML=tbl(['ID','Name','Category','Price','Stock'],a.map(p=>tr([p.id,p.name,p.cat,rs(p.price),p.stock<10?'<span class="low">'+p.stock+' (low)</span>':p.stock])));
+}
+function rCustomers(){
+ const c=$('#cc').value,a=custs.filter(x=>!c||x.city==c);
+ $('#ct').innerHTML=tbl(['ID','Name','Phone','City','Purchases'],a.map(x=>tr([x.id,x.name,x.phone,x.city,sales.filter(s=>s.cid==x.id).length])));
+}
+function rCart(){
+ $('#kp').innerHTML=opts(prods.filter(p=>p.stock>0).map(p=>[p.id,p.id+' - '+p.name+' ('+rs(p.price)+', stock '+p.stock+')']));
+ const tot=cart.reduce((s,i)=>s+i.q*i.price,0);
+ $('#kt').innerHTML=cart.length?tbl(['Product','Price','Qty','Subtotal',''],cart.map(i=>tr([i.name,rs(i.price),'<button onclick="chg('+i.id+',-1)">-</button> '+i.q+' <button onclick="chg('+i.id+',1)">+</button>',rs(i.q*i.price),'<button onclick="rm('+i.id+')">Remove</button>'])).concat(tr(['<b>Total</b>','','','<b>'+rs(tot)+'</b>','']))):'<div class="msg">Cart is empty. Select a customer and add products.</div>';
+}
+function chg(id,d){const i=cart.find(x=>x.id==id),p=prods.find(x=>x.id==id);
+ if(d>0&&i.q+1>p.stock)return say('Insufficient stock for '+p.name+'.',1);
+ i.q+=d;if(i.q<1)cart=cart.filter(x=>x.id!=id);rCart()}
+function rm(id){cart=cart.filter(x=>x.id!=id);rCart()}
+function rSales(){
+ const n=sales.length,sum=sales.reduce((s,x)=>s+x.total,0),top=sales.reduce((a,b)=>b.total>a.total?b:a);
+ $('#ss').innerHTML=[['Sales',n],['Total revenue',rs(sum)],['Average sale',rs(sum/n)],['Highest sale',rs(top.total)+' (#'+top.id+')']].map(x=>'<div class="card"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('');
+ $('#st').innerHTML=tbl(['Sale','Date','Customer','Amount','Payment','Items'],[...sales].reverse().map(s=>tr([s.id,s.date,cn(s.cid),rs(s.total),s.mode,'<details><summary>'+s.items.length+' item(s)</summary>'+s.items.map(i=>pn(i.pid)+' x '+i.q+' @ '+rs(i.p)).join('<br>')+'</details>'])));
+}
+function rReports(){
+ const pay={},qty={},cat={};
+ sales.forEach(s=>{pay[s.mode]=pay[s.mode]||[0,0];pay[s.mode][0]++;pay[s.mode][1]+=s.total;s.items.forEach(i=>qty[i.pid]=(qty[i.pid]||0)+i.q)});
+ prods.forEach(p=>{cat[p.cat]=cat[p.cat]||[0,0];cat[p.cat][0]++;cat[p.cat][1]+=p.stock});
+ const best=Object.entries(qty).sort((a,b)=>b[1]-a[1]).slice(0,5),low=prods.filter(p=>p.stock<10);
+ const box=(t,h)=>'<div class="card"><h3>'+t+'</h3>'+h+'</div>';
+ $('#rp').innerHTML=box('Payment report',tbl(['Mode','Sales','Total'],Object.entries(pay).map(([m,v])=>tr([m,v[0],rs(v[1])]))))
+ +box('Best sellers (top 5)',tbl(['Product','Units'],best.map(([id,q])=>tr([pn(id),q]))))
+ +box('Category report',tbl(['Category','Products','Units'],Object.entries(cat).map(([k,v])=>tr([k,v[0],v[1]]))))
+ +box('Low stock (below 10)',low.length?tbl(['Product','Stock'],low.map(p=>tr([p.name,'<span class="low">'+p.stock+'</span>']))):'None');
+}
+function all(){rProducts();rCustomers();rCart();rSales();rReports()}
+
+$('#pc').innerHTML=opts([...new Set(prods.map(p=>p.cat))].sort().map(c=>[c,c]),'All categories');
+$('#cc').innerHTML=opts([...new Set(custs.map(c=>c.city))].sort().map(c=>[c,c]),'All cities');
+$('#kc').innerHTML=opts(custs.map(c=>[c.id,c.id+' - '+c.name+' ('+c.city+')']),'Select customer');
+['pq','pc','ps'].forEach(i=>$('#'+i).oninput=rProducts);$('#cc').oninput=rCustomers;
+$('#kc').onchange=()=>{cust=+$('#kc').value||null};
+$('#ka').onclick=()=>{
+ if(!cust)return say('Select a customer first.',1);
+ const p=prods.find(x=>x.id==$('#kp').value),q=+$('#kq').value,ex=cart.find(i=>i.id==p.id);
+ if(!(q>0&&Number.isInteger(q)))return say('Enter a whole quantity greater than zero.',1);
+ if((ex?ex.q:0)+q>p.stock)return say('Insufficient stock for '+p.name+'. Available: '+p.stock+'.',1);
+ if(ex)ex.q+=q;else cart.push({id:p.id,name:p.name,price:p.price,q});
+ $('#kmsg').innerHTML='';rCart();
+};
+$('#kb').onclick=()=>{
+ if(!cust)return say('Select a customer first.',1);
+ if(!cart.length)return say('Cart is empty.',1);
+ for(const i of cart){if(prods.find(x=>x.id==i.id).stock<i.q)return say('Insufficient stock for '+i.name+'.',1)}
+ const total=cart.reduce((s,i)=>s+i.q*i.price,0),id=Math.max(...sales.map(s=>s.id))+1,date=new Date().toISOString().slice(0,10),mode=$('#km').value;
+ cart.forEach(i=>prods.find(x=>x.id==i.id).stock-=i.q);
+ sales.push({id,cid:cust,date,total,mode,items:cart.map(i=>({pid:i.id,q:i.q,p:i.price}))});
+ const lines=cart.map(i=>i.name.padEnd(26)+(' x'+i.q).padEnd(6)+rs(i.q*i.price).padStart(16)).join('\n');
+ say('<b>Payment successful. Stock updated.</b><pre>SALE #'+id+'   '+date+'\nCustomer: '+cn(cust)+'\n'+lines+'\nTOTAL: '+rs(total)+'   ('+mode+')</pre>');
+ cart=[];all();
+};
+all();show('products');
+</script></body></html>
