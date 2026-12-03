@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student CRUD Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <h1>Student Management System</h1>
+      </div>
+      <button class="secondary-btn" id="refreshBtn" type="button">↻ Refresh</button>
+    </header>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2 id="formTitle">Add Student</h2>
+          <p>Enter the student details below.</p>
+        </div>
+        <span class="status-pill" id="formMode">CREATE MODE</span>
+      </div>
+
+      <form id="studentForm">
+        <div class="form-grid">
+          <label>
+            Student ID
+            <input type="number" id="studentId" placeholder="e.g. 105" required />
+          </label>
+          <label>
+            Student Name
+            <input type="text" id="studentName" placeholder="e.g. Shiva" required />
+          </label>
+          <label>
+            Age
+            <input type="number" id="studentAge" min="1" placeholder="e.g. 20" required />
+          </label>
+          <label>
+            Department
+            <input type="text" id="studentDepartment" placeholder="e.g. AI&DS" required />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="primary-btn" id="submitBtn" type="submit">Add Student</button>
+          <button class="secondary-btn hidden" id="cancelBtn" type="button">Cancel Edit</button>
+        </div>
+      </form>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading list-heading">
+        <div>
+          <h2>Student Records</h2>
+          <p>Student data fetched from your backend.</p>
+        </div>
+        <span class="count" id="studentCount">0 students</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Department</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody">
+            <tr><td colspan="5" class="empty-state">Loading students...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Student CRUD • Connected to <code>localhost:8080</code></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
