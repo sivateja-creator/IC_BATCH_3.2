@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🏨 Hotel Booking Management</h1>
+        <p>Manage your hotel reservations easily</p>
+    </header>
+
+    <div class="container">
+
+        <section class="form-section">
+            <h2>Add / Update Booking</h2>
+
+            <form id="bookingForm">
+
+                <input type="hidden" id="id">
+
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="customerName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="phoneNumber" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Room Number</label>
+                    <input type="text" id="roomNumber" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Room Type</label>
+                    <select id="roomType" required>
+                        <option value="">Select Room</option>
+                        <option value="SINGLE">Single</option>
+                        <option value="DOUBLE">Double</option>
+                        <option value="DELUXE">Deluxe</option>
+                        <option value="SUITE">Suite</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Check-in Date</label>
+                    <input type="date" id="checkInDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Check-out Date</label>
+                    <input type="date" id="checkOutDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Guests</label>
+                    <input type="number" id="numberOfGuests" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Booking Status</label>
+                    <select id="bookingStatus" required>
+                        <option value="">Select Status</option>
+                        <option value="CONFIRMED">Confirmed</option>
+                        <option value="PENDING">Pending</option>
+                        <option value="CANCELLED">Cancelled</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="submitBtn">Add Booking</button>
+                <button type="button" class="reset-btn" onclick="resetForm()">Clear</button>
+
+            </form>
+        </section>
+
+        <section class="search-section">
+            <h2>Search Bookings</h2>
+
+            <div class="search-box">
+                <input type="number" id="searchId" placeholder="Enter Booking ID">
+                <button onclick="searchById()">Search ID</button>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchName" placeholder="Enter Customer Name">
+                <button onclick="searchByName()">Search Name</button>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchRoom" placeholder="Enter Room Number">
+                <button onclick="searchByRoom()">Search Room</button>
+            </div>
+
+            <div class="search-box">
+                <select id="searchStatus">
+                    <option value="">Select Status</option>
+                    <option value="CONFIRMED">Confirmed</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="CANCELLED">Cancelled</option>
+                </select>
+                <button onclick="searchByStatus()">Search Status</button>
+            </div>
+
+            <button class="view-btn" onclick="getAllBookings()">
+                View All Bookings
+            </button>
+        </section>
+
+        <section class="table-section">
+            <h2>Booking Details</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Room</th>
+                            <th>Room Type</th>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                            <th>Guests</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookingTable">
+                        <tr>
+                            <td colspan="10">No bookings available</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
