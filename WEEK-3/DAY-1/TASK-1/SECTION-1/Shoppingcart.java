@@ -1,6 +1,6 @@
 import java.util.*;
 
-public class SC {
+public class Shoppingcart{
 
     public static void main(String[] args) {
 
