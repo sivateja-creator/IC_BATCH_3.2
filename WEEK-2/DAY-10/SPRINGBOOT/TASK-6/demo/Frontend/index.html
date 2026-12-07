@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Ordering Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🍔 Food Ordering System</h1>
+        <p>Restaurant Order Management </p>
+    </header>
+
+    <div class="container">
+
+        <!-- Add Order Form -->
+
+        <section class="form-section">
+
+            <h2>Add Food Order</h2>
+
+            <form id="orderForm">
+
+                <input type="hidden" id="orderId">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Customer Name</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+
+                    <div>
+                        <label>Phone Number</label>
+                        <input type="text" id="phoneNumber" required>
+                    </div>
+
+                    <div>
+                        <label>Food Name</label>
+                        <input type="text" id="foodName" required>
+                    </div>
+
+                    <div>
+                        <label>Quantity</label>
+                        <input type="number" id="quantity" min="1" required>
+                    </div>
+
+                    <div>
+                        <label>Price</label>
+                        <input type="number" id="price" min="0.01" step="0.01" required>
+                    </div>
+
+                    <div>
+                        <label>Order Status</label>
+                        <select id="orderStatus">
+                            <option value="PENDING">PENDING</option>
+                            <option value="PREPARING">PREPARING</option>
+                            <option value="DELIVERED">DELIVERED</option>
+                            <option value="CANCELLED">CANCELLED</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Order Date</label>
+                        <input type="date" id="orderDate" required>
+                    </div>
+
+                </div>
+
+                <h3 id="totalAmount">Total Amount: ₹0</h3>
+
+                <div class="buttons">
+
+                    <button type="submit" id="submitBtn">
+                        Add Order
+                    </button>
+
+                    <button type="reset" class="clear-btn">
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Search Orders -->
+
+        <section class="search-section">
+
+            <h2>Search Orders</h2>
+
+            <div class="search-grid">
+
+                <input
+                    type="text"
+                    id="searchCustomer"
+                    placeholder="Customer Name">
+
+                <select id="searchStatus">
+                    <option value="">All Status</option>
+                    <option value="PENDING">PENDING</option>
+                    <option value="PREPARING">PREPARING</option>
+                    <option value="DELIVERED">DELIVERED</option>
+                    <option value="CANCELLED">CANCELLED</option>
+                </select>
+
+                <input type="date" id="searchDate">
+
+                <button onclick="searchOrders()">Search</button>
+
+                <button class="show-btn" onclick="getOrders()">
+                    Show All
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Dashboard -->
+
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Total Orders</h3>
+                <h2 id="totalOrders">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Revenue</h3>
+                <h2 id="revenue">₹0</h2>
+            </div>
+
+        </section>
+
+        <!-- Orders Table -->
+
+        <section class="table-section">
+
+            <h2>Food Orders</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Food</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="orderTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Food Ordering System</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

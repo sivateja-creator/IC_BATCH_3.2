@@ -1,0 +1,252 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* Header */
+
+header {
+    background: linear-gradient(120deg, #b83218, #f07824);
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* Main Container */
+
+.container {
+    width: 92%;
+    max-width: 1350px;
+    margin: 30px auto;
+}
+
+/* Sections */
+
+.form-section,
+.search-section,
+.table-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+/* Form */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #e65c28;
+}
+
+#totalAmount {
+    color: #b83218;
+    margin-top: 20px;
+}
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #e65c28;
+    color: white;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.clear-btn {
+    background: #555;
+}
+
+/* Search */
+
+.search-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto auto;
+    gap: 12px;
+}
+
+.show-btn {
+    background: #555;
+}
+
+/* Dashboard */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 5px solid #e65c28;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+}
+
+.card h3 {
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    color: #b83218;
+}
+
+/* Table */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1050px;
+}
+
+th,
+td {
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+th {
+    background: #263d60;
+    color: white;
+}
+
+tr:hover {
+    background: #fff8f3;
+}
+
+/* Status */
+
+.status {
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.pending {
+    background: #fff0c2;
+    color: #9a6500;
+}
+
+.preparing {
+    background: #dcecff;
+    color: #175ca8;
+}
+
+.delivered {
+    background: #d9f5e2;
+    color: #14743a;
+}
+
+.cancelled {
+    background: #ffe0e0;
+    color: #c62828;
+}
+
+/* Action Buttons */
+
+.edit-btn {
+    background: #2878c7;
+    margin: 3px;
+}
+
+.delete-btn {
+    background: #d93636;
+    margin: 3px;
+}
+
+/* Footer */
+
+footer {
+    background: #263d60;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+
+    .form-grid,
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .search-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+}
